@@ -758,10 +758,10 @@ export function deepFreeze<T>(
 
   Object.freeze(obj);
 
-  for (const key in obj) {
-    if (obj.hasOwnProperty(key)) {
-      deepFreeze(obj[key], ignore);
-    }
+  // read the values without calling a method of `obj`: the data can have its
+  // own `hasOwnProperty` field, or no prototype at all
+  for (const value of Object.values(obj)) {
+    deepFreeze(value, ignore);
   }
 
   return obj;
